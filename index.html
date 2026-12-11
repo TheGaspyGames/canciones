@@ -3,28 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Mi Musica - Gaspy</title>
+  <title>Mi música — Gaspy</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Explora el catálogo de música creada con IA de Gaspy.">
   <link rel="icon" type="image/png" href="assets/default-cover.png">
   <link rel="stylesheet" href="music-styles.css">
+</head>
 <body>
-  <nav class="main-menu">
-    <a href="https://thegaspygames.github.io" class="menu-item">
-      <span class="menu-icon">🏠</span>
-      Inicio
-    </a>
-    <a href="#" class="menu-item active">
-      <span class="menu-icon">🎵</span>
-      Mi Música
-    </a>
+  <nav class="main-menu" aria-label="Navegación principal">
+    <a class="brand" href="https://thegaspygames.github.io/">gaspy.</a>
+    <div class="menu-links">
+      <a href="https://thegaspygames.github.io/" class="menu-item">Inicio</a>
+      <a href="./" class="menu-item active" aria-current="page">Mi música</a>
+    </div>
+    <a class="pill menu-cta" href="https://thegaspygames.github.io/#proyectos">Proyectos →</a>
   </nav>
   <header class="site-header">
-    <div class="container header-top">
-      <div class="header-left">
-        <div class="site-title">
-          <h1>Mi Musica</h1>
-          <p class="subtitle">Música generada con IA</p>
-        </div>
-      </div>
+    <div class="container site-title">
+      <span class="eyebrow">Gaspy · Laboratorio musical</span>
+      <h1>Mi música.<br><em>Otra forma de crear.</em></h1>
+      <p class="subtitle">Una colección de experimentos musicales creados con inteligencia artificial. Explora, escucha y descubre nuevas canciones.</p>
+      <div class="hero-actions"><a class="pill primary" href="#music-gallery">Explorar canciones</a><a class="pill" href="https://thegaspygames.github.io/">Volver al portafolio →</a></div>
     </div>
   </header>
 
@@ -118,19 +117,19 @@
     </section>
 
     <section id="music-gallery">
-      <h2>Mi Musica Generada con IA</h2>
-      <p class="description">Explora mi colección de música creada utilizando inteligencia artificial. Cada pieza es única y generada mediante diversos modelos de IA.</p>
+      <h2>El catálogo.</h2>
+      <p class="description">Encuentra canciones por título, género o modelo de IA.</p>
       
       <div class="filters-section">
         <div class="search-container">
-          <input type="text" id="search-input" placeholder="Buscar canciones..." 
+          <input type="text" id="search-input" aria-label="Buscar canciones" placeholder="Buscar canciones…" 
                  oninput="currentPage = 1; generateMusicCards();">
         </div>
         <div class="filters">
-          <select id="genre-filter" onchange="currentPage = 1; generateMusicCards();">
+          <select id="genre-filter" aria-label="Filtrar por género" onchange="currentPage = 1; generateMusicCards();">
             <option value="all">Todos los géneros</option>
           </select>
-          <select id="model-filter" onchange="currentPage = 1; generateMusicCards();">
+          <select id="model-filter" aria-label="Filtrar por modelo de IA" onchange="currentPage = 1; generateMusicCards();">
             <option value="all">Todos los modelos</option>
           </select>
         </div>
@@ -146,42 +145,41 @@
     </section>
 
     <section id="about-ai-music" class="info-section">
-      <h2>Sobre la Música AI</h2>
+      <h2>Sobre la colección.</h2>
       <p>Todas las piezas musicales en esta colección han sido creadas utilizando modelos de inteligencia artificial, explorando nuevas formas de expresión musical y creatividad computacional.</p>
       <div class="download-info">
-        <p>🎵 Todas las canciones están disponibles para:</p>
+        <p>En esta colección encontrarás:</p>
         <ul>
           <li>Reproducción directa en el navegador</li>
-          <li>Descarga gratuita en formato MP3</li>
+          <li>Descarga del archivo de audio disponible</li>
           <li>Uso personal (por favor, dar crédito si se usa en otros proyectos)</li>
         </ul>
       </div>
     </section>
   </main>
 
-  <div class="audio-player">
-    <div class="song-info">
-      <span id="currentSong">Selecciona una canción</span>
+  <aside class="audio-player" aria-label="Reproductor de música">
+    <div class="player-top">
+      <div class="song-info">
+        <small class="player-label">Reproduciendo</small>
+        <span id="currentSong" aria-live="polite">Selecciona una canción</span>
+      </div>
+      <div class="audio-controls">
+        <button type="button" onclick="previousSong()" aria-label="Canción anterior">⏮</button>
+        <button type="button" onclick="toggleMusic()" id="musicToggle" aria-label="Reproducir o pausar">▶</button>
+        <button type="button" onclick="nextSong()" aria-label="Canción siguiente">⏭</button>
+      </div>
     </div>
     <div class="song-progress" id="progressContainer">
       <div class="progress-bar" id="progressBar"></div>
     </div>
-    <div class="audio-controls">
-      <button onclick="previousSong()">⏮</button>
-      <button onclick="toggleMusic()" id="musicToggle">▶</button>
-      <button onclick="nextSong()">⏭</button>
-    </div>
-    <div class="playlist" id="playlist">
-      <!-- Las canciones se agregarán aquí dinámicamente -->
-    </div>
-    <audio id="bgMusic">
-      Tu navegador no soporta el elemento de audio.
-    </audio>
-  </div>
+    <details class="playlist-details"><summary>Lista de reproducción</summary><div class="playlist" id="playlist"></div></details>
+    <audio id="bgMusic">Tu navegador no soporta el elemento de audio.</audio>
+  </aside>
 
   <footer class="site-footer">
     <div class="container">
-      <p>Hecho con ♥ — Gaspy</p>
+      <p>Gaspy · Laboratorio musical</p>
     </div>
   </footer>
 
