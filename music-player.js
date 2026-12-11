@@ -29,6 +29,8 @@ let shuffleEnabled = false;
 let repeatMode = 'all';
 let playRequest = 0;
 let shuffleHistory = [];
+let shuffleRemaining = [];
+function resetShuffleBag() { shuffleRemaining = songs.map((_,i)=>i).filter(i=>i!==currentSongIndex); }
 
 // Mitigar errores de extensiones externas que esperan `chrome.runtime.sendMessage`
 if (typeof window !== 'undefined') {
@@ -897,6 +899,7 @@ function initializePlayerElements() {
   document.getElementById('shuffleToggle').addEventListener('click', () => {
     shuffleEnabled = !shuffleEnabled;
     shuffleHistory = [];
+    resetShuffleBag();
     updatePlaybackModes();
   });
   document.getElementById('repeatToggle').addEventListener('click', () => {
@@ -1086,6 +1089,7 @@ function refreshInterface({ resetPage = false } = {}) {
   }
 
   shuffleHistory = [];
+  resetShuffleBag();
   loadCurrentSong();
 }
 
@@ -1206,8 +1210,12 @@ function advanceTrack(direction, automatic = false) {
     else if (direction > 0) {
       shuffleHistory.push(currentSongIndex);
       if (shuffleHistory.length > 500) shuffleHistory.shift();
-      const pick = Math.floor(Math.random()*(songs.length-1));
-      next = pick >= currentSongIndex ? pick+1 : pick;
+      if (!shuffleRemaining.length) {
+        if (automatic && repeatMode === 'off') { updatePlayerState(); return; }
+        resetShuffleBag();
+      }
+      const pick = Math.floor(Math.random()*shuffleRemaining.length);
+      next = shuffleRemaining.splice(pick,1)[0];
     }
   }
   if (automatic && repeatMode === 'off' && next >= songs.length) { updatePlayerState(); return; }
@@ -1224,6 +1232,7 @@ function playSongAtIndex(index) {
   if (index === currentSongIndex && music?.getAttribute('src')) { startPlayback(); return; }
   if (shuffleEnabled) shuffleHistory.push(currentSongIndex);
   currentSongIndex = index;
+  if (shuffleEnabled) shuffleRemaining = shuffleRemaining.filter(i=>i!==index);
   loadCurrentSong({autoplay:true});
 }
 
