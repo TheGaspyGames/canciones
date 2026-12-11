@@ -194,3 +194,21 @@ body{padding-bottom:184px}
   .playlist-details{margin-top:6px}
 }
 @media(max-width:360px){.player-side #volumeTrack{width:36px}.audio-controls{gap:8px}}
+
+/* Prevent long catalogue metadata from expanding the mobile viewport. */
+.container,.main-menu{max-width:1200px;min-width:0}
+.filters-section,.filters,.search-container,.music-grid,.music-card,.card-content{min-width:0;max-width:100%}
+.filters{flex:1 1 360px}
+.filters select{width:0;min-width:0;flex:1 1 150px;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+.song-meta{min-width:0;max-width:100%}
+.song-meta span{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.card-actions>*{min-width:0}
+@media(max-width:760px){
+  .filters{width:100%;flex:1 1 100%}
+  .filters select{width:100%;flex:1 1 100%}
+}
+@media(max-width:480px){
+  .container,.main-menu{width:calc(100% - 32px)}
+  .music-grid{grid-template-columns:minmax(0,1fr)}
+  .audio-player{width:calc(100% - 16px);max-width:100%}
+}
